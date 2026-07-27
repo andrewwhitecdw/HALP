@@ -225,7 +225,8 @@ def main():
     logger.info("Experiment ended")
     logger.info("Best top1 accuracy: {}, top5 accuracy: {}".format(best_prec1, best_prec5))
 
-    pruner.print_neuron_num()
+    if pruner is not None:
+        pruner.print_neuron_num()
 
 
 if __name__ == '__main__':
