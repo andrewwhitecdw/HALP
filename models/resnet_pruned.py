@@ -163,7 +163,9 @@ class ResNet(nn.Module):
                  norm_layer=None, layer_num_dict=None):
         super(ResNet, self).__init__()
         self.layers_have_downsample = []
-        if arch == "resnet34":
+        if arch == "resnet18":
+            self.layers_have_downsample = [2, 3, 4]
+        elif arch == "resnet34":
             self.layers_have_downsample = [2, 3, 4]
         elif arch == "resnet50":
             self.layers_have_downsample = [1, 2, 3, 4]
@@ -307,6 +309,6 @@ def make_pruned_resnet(arch, group_mask_file, num_class=1000, enable_bias=False)
         layer_block_num = [3, 8, 36, 3]
 
     model = ResNet(
-        arch, building_block, layer_block_num, num_class, enable_bias, layer_num_dict=layer_num_dict
+        arch, building_block, layer_block_num, num_class, layer_num_dict=layer_num_dict
     )
     return model
