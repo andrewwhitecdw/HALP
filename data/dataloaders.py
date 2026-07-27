@@ -173,7 +173,7 @@ def get_val_loader(
         raise NotImplementedError
 
     if torch.distributed.is_initialized():
-        val_sampler = torch.utils.data.distributed.DistributedSampler(val_dataset)
+        val_sampler = torch.utils.data.distributed.DistributedSampler(val_dataset, shuffle=False)
     else:
         val_sampler = None
 
