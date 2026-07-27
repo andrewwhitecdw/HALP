@@ -60,7 +60,7 @@ class Pruner():
         self._prune_target = set_latency_prune_target(
             initial_latency,
             self._prune_start,
-            self._prune_steps,
+            self._prune_start + self._prune_steps,
             exp_cfg.prune_ratio
         )
 
