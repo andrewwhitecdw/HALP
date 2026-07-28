@@ -47,6 +47,7 @@ def conv_visitor(self, input, output, df, model, memo):
     assert isinstance(self, torch.nn.Conv2d)
     if self in memo:
         return
+    memo.append(self)
 
     weights_vol = (
         self.out_channels * self.in_channels * self.kernel_size[0] * self.kernel_size[1]
@@ -83,6 +84,7 @@ def fc_visitor(self, input, output, df, model, memo):
     assert isinstance(self, torch.nn.Linear)
     if self in memo:
         return
+    memo.append(self)
 
     # Multiply-accumulate operations: MACs = #IFM * #OFM
     # Bias is ignored
