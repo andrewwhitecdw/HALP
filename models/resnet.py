@@ -237,6 +237,6 @@ def make_resnet(arch, num_class=1000, enable_bias=False):
     elif arch == "resnet152":
         layer_block_num = [3, 8, 36, 3]
 
-    model = ResNet(building_block, layer_block_num, num_class, enable_bias)
+    model = ResNet(building_block, layer_block_num, num_class, enable_bias=enable_bias)
     return model
 
