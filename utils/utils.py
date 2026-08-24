@@ -27,16 +27,18 @@ def get_logger(name):
         "[%(asctime)s] %(name)s %(levelname)s: %(message)s", datefmt="%m/%d %H:%M:%S"
     )
     # stdout logging: master only
-    if int(os.environ["RANK"]) == 0:
+    rank = int(os.environ.get("RANK") or "0")
+    if rank == 0:
         ch = logging.StreamHandler(stream=sys.stdout)
         ch.setLevel(logging.DEBUG)
         ch.setFormatter(plain_formatter)
         logger.addHandler(ch)
 
     # file logging: all workers
-    filename = os.path.join(os.environ["OUTPUT_PATH"], "train.log")
-    if int(os.environ["RANK"]) > 0:
-        filename = filename + ".rank{}".format(os.environ["RANK"])
+    output_path = os.environ.get("OUTPUT_PATH") or "."
+    filename = os.path.join(output_path, "train.log")
+    if rank > 0:
+        filename = filename + ".rank{}".format(rank)
 
     fh = logging.FileHandler(filename)
     fh.setLevel(logging.DEBUG)
